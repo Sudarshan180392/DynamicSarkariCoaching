@@ -313,14 +313,13 @@ ul, ol {
   color: #FCD34D;
   text-decoration: underline;
 }
-  text-decoration: underline;
-}
 
 .top-contacts {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .top-contact-link {
@@ -336,13 +335,31 @@ ul, ol {
   color: #F59E0B;
 }
 
-.branch-pill {
-  background: rgba(255, 255, 255, 0.1);
-  padding: 3px 10px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  color: #FCD34D;
-  font-weight: 600;
+.brand-logo-text-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--color-primary);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -365,32 +382,40 @@ ul, ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 80px;
+  height: 76px;
+  gap: 20px;
 }
 
 .brand-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 60px;
+  gap: 11px;
+  flex-shrink: 0;
 }
 
 .brand-logo img, .brand-logo svg {
-  height: 52px;
+  height: 46px;
   width: auto;
+  border-radius: 6px;
+  flex-shrink: 0;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 26px;
+  gap: 22px;
+  flex-wrap: nowrap;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   color: var(--color-text-primary);
-  padding: 8px 2px;
+  padding: 8px 0;
   position: relative;
   transition: color var(--transition-fast);
 }
@@ -1648,11 +1673,13 @@ ul, ol {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
   border: 1px solid var(--color-border);
-  padding: 24px;
+  padding: 28px 20px 24px;
   text-align: center;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-normal);
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .approach-card:hover {
@@ -1662,15 +1689,19 @@ ul, ol {
 }
 
 .approach-badge {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: var(--grad-accent);
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.72rem;
-  padding: 3px 8px;
+  padding: 4px 14px;
   border-radius: var(--radius-full);
+  margin-bottom: 14px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
 }
 
 .approach-title {
@@ -1678,14 +1709,15 @@ ul, ol {
   font-size: 1.15rem;
   font-weight: 800;
   color: var(--color-primary);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
+  line-height: 1.3;
 }
 
 .approach-detail {
   font-size: 0.8125rem;
   color: var(--color-text-secondary);
-  margin-top: 12px;
-  line-height: 1.45;
+  line-height: 1.5;
+  margin-top: 0;
 }
 
 /* ==========================================================================
@@ -2203,6 +2235,14 @@ ul, ol {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .btn-mobile-toggle {
+    display: block;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2231,14 +2271,11 @@ ul, ol {
 
   .navbar {
     height: 70px;
+    gap: 12px;
   }
 
-  .nav-menu, .nav-actions .btn-outline {
+  .nav-actions .btn-outline {
     display: none;
-  }
-
-  .btn-mobile-toggle {
-    display: block;
   }
 
   .section {
@@ -2252,7 +2289,8 @@ ul, ol {
 
   .branches-showcase-grid,
   .courses-grid,
-  .features-grid {
+  .features-grid,
+  .approach-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2267,5 +2305,24 @@ ul, ol {
   .footer-bottom-inner {
     flex-direction: column;
     text-align: center;
+  }
+}
+
+@media (max-width: 540px) {
+  .brand-logo img, .brand-logo svg {
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: 0.85rem;
+  }
+
+  .brand-tagline {
+    font-size: 0.6rem;
+  }
+
+  .nav-actions .btn-primary {
+    padding: 7px 12px;
+    font-size: 0.75rem;
   }
 }

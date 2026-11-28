@@ -179,7 +179,7 @@ function initDailyQuiz() {
       <div class="quiz-nav-actions">
         <div class="quiz-score-badge">Your Score: ${score} / ${QUIZ_QUESTIONS.length}</div>
         <button class="btn btn-navy btn-sm" id="btnNextQuestion" style="display: none;">
-          ${currentIdx < QUIZ_QUESTIONS.length - 1 ? 'Next Question →' : 'Complete Quiz 🎉'}
+          ${currentIdx < QUIZ_QUESTIONS.length - 1 ? 'Next Question →' : 'Complete Quiz'}
         </button>
       </div>
     `;
@@ -233,7 +233,7 @@ function initDailyQuiz() {
 
     quizBox.innerHTML = `
       <div style="text-align: center; padding: 25px 15px;">
-        <div style="font-size: 3rem; margin-bottom: 12px;">🏆</div>
+        <div style="font-size: 2.5rem; margin-bottom: 12px; color: var(--color-accent);"><i class="fa-solid fa-award"></i></div>
         <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--color-primary); margin-bottom: 8px;">
           Quiz Completed!
         </h3>
@@ -541,7 +541,7 @@ function initToolkitDownload() {
       timestamp: new Date().toISOString()
     });
 
-    alert(`🎉 Success! Your Free Preparation Toolkit PDF download link has been sent to WhatsApp number: +91 ${phone}`);
+    alert(`Success! Your Free Preparation Toolkit PDF download link has been sent to WhatsApp number: +91 ${phone}`);
     toolkitForm.reset();
   });
 }
