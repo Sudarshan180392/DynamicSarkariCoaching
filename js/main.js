@@ -3,10 +3,41 @@
  * Branches: Ludhiana | Jalandhar | Jagraon
  */
 
+/* -------------------------------------------------------------------------
+   CONTACT CONFIG
+   Leads are delivered to the coaching desk on WhatsApp. Change numbers here.
+-------------------------------------------------------------------------- */
+const WHATSAPP_NUMBERS = {
+  ludhiana: '919115161161',
+  jalandhar: '919115155322',
+  jagraon: '919115161161',
+  online: '919115161161',
+  default: '919115161161'
+};
+
+const BRANCH_LABELS = {
+  ludhiana: 'Ludhiana Center (Old Passport Office)',
+  jalandhar: 'Jalandhar Center (Near Bus Stand)',
+  jagraon: 'Jagraon Center (Above Canadian Pizza)',
+  online: 'Live Online Batch'
+};
+
+function buildWhatsAppUrl(branch, text) {
+  const number = WHATSAPP_NUMBERS[(branch || '').toLowerCase()] || WHATSAPP_NUMBERS.default;
+  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+}
+
+// Opens WhatsApp in a new tab; falls back to same-tab navigation if popups are blocked.
+function openWhatsApp(url) {
+  const win = window.open(url, '_blank', 'noopener');
+  if (!win) window.location.href = url;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
   initMobileNav();
   initHeroLeadForm();
+  initContactForm();
   initDailyQuiz();
   initCurrentAffairsTabs();
   initYouTubePlayer();
@@ -35,22 +66,76 @@ function initStickyHeader() {
 /* -------------------------------------------------------------------------
    2. MOBILE NAVIGATION DRAWER
 -------------------------------------------------------------------------- */
+// Single source of truth for the mobile drawer, injected on every page.
+function buildMobileDrawer() {
+  const currentPage = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const links = [
+    { href: 'index.html', icon: 'fa-solid fa-house', label: 'Home' },
+    { href: 'courses.html', icon: 'fa-solid fa-graduation-cap', label: 'Courses & Batches' },
+    { href: 'branches.html', icon: 'fa-solid fa-location-dot', label: 'Our 3 Campuses' },
+    { href: 'free-materials.html', icon: 'fa-solid fa-book-open', label: 'Daily Free Hub & Quiz' },
+    { href: 'videos.html', icon: 'fa-brands fa-youtube text-danger', label: 'YouTube Classes' },
+    { href: 'index.html#toppers', icon: 'fa-solid fa-compass', label: 'Our Approach' },
+    { href: 'contact.html', icon: 'fa-solid fa-headset', label: 'Contact & Centers' }
+  ];
+
+  const drawer = document.createElement('div');
+  drawer.className = 'mobile-nav-drawer';
+  drawer.innerHTML = `
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="drawer-header">
+        <div>
+          <img src="assets/images/logodsc.png" alt="Dynamic Sarkari Coaching" style="height: 40px;">
+          <div style="font-size: 0.7rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-top: 2px;">
+            Sapne se Selection tak
+          </div>
+        </div>
+        <button class="drawer-close-btn" style="font-size: 1.5rem; color: var(--color-text-primary);" aria-label="Close menu">&times;</button>
+      </div>
+      <nav class="drawer-links">
+        ${links.map(l => `
+          <a href="${l.href}" class="drawer-link${l.href === currentPage ? ' active' : ''}"><i class="${l.icon}"></i> ${l.label}</a>
+        `).join('')}
+      </nav>
+      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px;">
+        <button class="btn btn-primary" data-trigger-demo style="width: 100%;">
+          <i class="fa-solid fa-calendar-check"></i> Book Free Demo
+        </button>
+        <a href="tel:+919115161161" class="btn btn-navy" style="width: 100%;">📞 Call 9115161161</a>
+        <a href="tel:+919115155322" class="btn btn-outline" style="width: 100%;">📞 Call 9115155322</a>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(drawer);
+  return drawer;
+}
+
+function closeMobileDrawer() {
+  const drawer = document.querySelector('.mobile-nav-drawer');
+  if (drawer && drawer.classList.contains('open')) {
+    drawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
 function initMobileNav() {
   const toggleBtn = document.querySelector('.btn-mobile-toggle');
-  const drawer = document.querySelector('.mobile-nav-drawer');
-  const closeBtn = document.querySelector('.drawer-close-btn');
-  const navLinks = document.querySelectorAll('.drawer-link');
+  if (!toggleBtn) return;
 
-  if (!toggleBtn || !drawer) return;
+  const drawer = document.querySelector('.mobile-nav-drawer') || buildMobileDrawer();
+  const closeBtn = drawer.querySelector('.drawer-close-btn');
+
+  toggleBtn.setAttribute('aria-expanded', 'false');
 
   const openDrawer = () => {
     drawer.classList.add('open');
     document.body.style.overflow = 'hidden';
+    toggleBtn.setAttribute('aria-expanded', 'true');
   };
 
   const closeDrawer = () => {
-    drawer.classList.remove('open');
-    document.body.style.overflow = '';
+    closeMobileDrawer();
+    toggleBtn.setAttribute('aria-expanded', 'false');
   };
 
   toggleBtn.addEventListener('click', openDrawer);
@@ -60,8 +145,12 @@ function initMobileNav() {
     if (e.target === drawer) closeDrawer();
   });
 
-  navLinks.forEach(link => {
+  drawer.querySelectorAll('.drawer-link').forEach(link => {
     link.addEventListener('click', closeDrawer);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeDrawer();
   });
 }
 
@@ -264,58 +353,59 @@ function initDailyQuiz() {
 }
 
 /* -------------------------------------------------------------------------
-   4. CURRENT AFFAIRS TABS (Daily Student Hook)
+   4. QUICK REVISION CAPSULE TABS (Static exam facts - not live news)
+   Replace or extend these items with verified daily current affairs.
 -------------------------------------------------------------------------- */
 const CURRENT_AFFAIRS_DATA = {
   punjab: [
     {
-      tag: "Punjab Governance",
-      title: "Punjab Cabinet Approves Overhaul of PSSSB & PPSC Recruitment Procedures",
-      desc: "Fast-track calendar announced for 12,000+ upcoming state government posts including Patwari, Excise Inspector & Sub-Inspectors."
+      tag: "Punjab Geography",
+      title: "Rivers of Present-Day Punjab: Sutlej, Beas & Ravi",
+      desc: "Of the five rivers that gave Punjab its name, only the Sutlej, Beas and Ravi flow through the Indian state today; the Chenab and Jhelum lie in Pakistan's Punjab."
     },
     {
-      tag: "Punjab Agriculture & Economy",
-      title: "Crop Diversification Incentive Expanded Across Malwa & Doaba Regions",
-      desc: "Special direct benefit transfer incentive introduced for paddy alternative crops with designated MSP guarantees."
+      tag: "Punjab Environment",
+      title: "Harike Wetland: Confluence of the Beas and Sutlej",
+      desc: "Harike, on the border of Tarn Taran and Ferozepur districts, is Punjab's largest wetland and a designated Ramsar site, along with Kanjli and Ropar."
     },
     {
-      tag: "Heritage & Culture",
-      title: "Historical Circuit Connectivity Upgraded Across Amritsar, Anandpur Sahib & Bathinda",
-      desc: "New tourism and preservation roadmap released under Punjab Heritage and Tourism Development Board."
+      tag: "Punjab History",
+      title: "Treaty of Amritsar (1809)",
+      desc: "Signed between Maharaja Ranjit Singh and the British East India Company, it fixed the Sutlej as the boundary of Ranjit Singh's kingdom on the east."
     }
   ],
   national: [
     {
-      tag: "National Polity",
-      title: "Supreme Court Delivers Key Ruling on Centre-State Relations and Federal Grants",
-      desc: "Five-judge Constitution Bench clarifies scope of discretionary grants under Article 282 of the Indian Constitution."
+      tag: "Indian Polity",
+      title: "Article 280: Finance Commission",
+      desc: "The President constitutes a Finance Commission every five years (or earlier) to recommend how tax revenues are shared between the Union and the States."
     },
     {
-      tag: "Science & Tech",
-      title: "ISRO Successfully Completes Crucial Vacuum Engine Test for Gaganyaan Crew Module",
-      desc: "The milestone test ensures thermal and propulsion safety standards for India's upcoming human spaceflight mission."
+      tag: "Indian Polity",
+      title: "Article 324: Election Commission of India",
+      desc: "Vests the superintendence, direction and control of elections to Parliament, State Legislatures and the offices of President and Vice-President in the Election Commission."
     },
     {
       tag: "Environment",
-      title: "India Adds 3 New Wetlands to Ramsar List, Total Crosses 85",
-      desc: "High biodiversity bird sanctuaries in North & South India recognized under the Ramsar Convention on Wetlands."
+      title: "Ramsar Convention on Wetlands (1971)",
+      desc: "Signed at Ramsar, Iran in 1971. India became a party in 1982; Chilika Lake (Odisha) and Keoladeo National Park (Rajasthan) were its first Ramsar sites."
     }
   ],
   economy: [
     {
-      tag: "Banking & Finance",
-      title: "RBI Releases Updated Guidelines on Digital Lending and Cyber Fraud Prevention",
-      desc: "Commercial scheduled banks mandated to integrate real-time biometric and two-factor authentication safeguards."
+      tag: "Banking & RBI",
+      title: "Monetary Policy Committee (MPC)",
+      desc: "A 6-member committee chaired by the RBI Governor sets the policy repo rate to keep CPI inflation at 4%, within a tolerance band of +/- 2%."
     },
     {
-      tag: "Economic Survey",
-      title: "India's Tax-to-GDP Ratio Touches 11.7%, Driven by Record Direct Tax Filings",
-      desc: "Ministry of Finance data highlights widening tax base and robust compliance across corporate and individual tiers."
+      tag: "Taxation",
+      title: "Goods and Services Tax (GST)",
+      desc: "Introduced on 1 July 2017 through the 101st Constitutional Amendment Act, 2016. The GST Council is constituted under Article 279A."
     },
     {
-      tag: "Trade & Commerce",
-      title: "India Signs Landmark Comprehensive Economic Partnership Agreement with Nordic Nations",
-      desc: "Zero-tariff access granted for high-tech manufactured goods and pharmaceutical exports."
+      tag: "Rural Finance",
+      title: "NABARD",
+      desc: "The National Bank for Agriculture and Rural Development was set up on 12 July 1982 as the apex institution for agricultural and rural credit."
     }
   ]
 };
@@ -480,8 +570,12 @@ function initFaqAccordion() {
 }
 
 /* -------------------------------------------------------------------------
-   8. LEAD FORMS & MODAL FEEDBACK
+   8. LEAD FORMS -> WHATSAPP DELIVERY
+   Each form opens WhatsApp with a pre-filled message to the coaching desk,
+   so the enquiry actually reaches the team.
 -------------------------------------------------------------------------- */
+const PHONE_REGEX = /^[6-9]\d{9}$/;
+
 function initHeroLeadForm() {
   const form = document.getElementById('heroLeadForm');
   if (!form) return;
@@ -499,23 +593,23 @@ function initHeroLeadForm() {
       return;
     }
 
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (!PHONE_REGEX.test(phone)) {
       alert("Please enter a valid 10-digit Indian mobile number.");
       return;
     }
 
-    // Save lead to localStorage
-    const leadData = {
-      name,
-      phone,
-      exam,
-      branch,
-      timestamp: new Date().toISOString()
-    };
-    saveLead(leadData);
+    const refCode = `DSC-${Math.floor(100000 + Math.random() * 900000)}`;
+    const message =
+      `Hello Dynamic Sarkari Coaching, I want to book the free 3-day demo class.\n` +
+      `Name: ${name}\n` +
+      `Mobile: +91 ${phone}\n` +
+      `Target Exam: ${exam}\n` +
+      `Preferred Branch: ${BRANCH_LABELS[branch] || branch}\n` +
+      `Reference: ${refCode}`;
+    const waUrl = buildWhatsAppUrl(branch, message);
 
-    // Open Success Modal
-    openBookingModal(leadData);
+    openBookingModal({ name, phone, exam, branch, refCode, waUrl });
+    openWhatsApp(waUrl);
     form.reset();
   });
 }
@@ -529,32 +623,56 @@ function initToolkitDownload() {
     const phone = toolkitForm.querySelector('[name="toolkit_phone"]')?.value.trim();
     const exam = toolkitForm.querySelector('[name="toolkit_exam"]')?.value;
 
-    if (!phone || !/^[6-9]\d{9}$/.test(phone)) {
+    if (!phone || !PHONE_REGEX.test(phone)) {
       alert("Please enter a valid 10-digit mobile number to receive your PDF link.");
       return;
     }
 
-    saveLead({
-      type: "Toolkit Download",
-      phone,
-      exam,
-      timestamp: new Date().toISOString()
-    });
+    const message =
+      `Hello Dynamic Sarkari Coaching, please send me the free Preparation Toolkit PDF.\n` +
+      `Exam: ${exam}\n` +
+      `WhatsApp: +91 ${phone}`;
 
-    alert(`Success! Your Free Preparation Toolkit PDF download link has been sent to WhatsApp number: +91 ${phone}`);
+    alert("WhatsApp will now open with your request. Tap Send, and our team will share the toolkit PDF with you on WhatsApp.");
+    openWhatsApp(buildWhatsAppUrl('default', message));
     toolkitForm.reset();
   });
 }
 
-function saveLead(lead) {
-  try {
-    const existing = JSON.parse(localStorage.getItem('dynamic_sarkari_leads') || '[]');
-    existing.push(lead);
-    localStorage.setItem('dynamic_sarkari_leads', JSON.stringify(existing));
-    console.log("New Lead Saved:", lead);
-  } catch (err) {
-    console.error("Storage error:", err);
-  }
+function initContactForm() {
+  const form = document.getElementById('contactPageForm');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const name = form.querySelector('[name="contact_name"]')?.value.trim();
+    const phone = form.querySelector('[name="contact_phone"]')?.value.trim();
+    const exam = form.querySelector('[name="contact_exam"]')?.value;
+    const branch = form.querySelector('[name="contact_branch"]')?.value;
+    const note = form.querySelector('[name="contact_message"]')?.value.trim();
+
+    if (!name || !phone) {
+      alert("Please enter your name and mobile number.");
+      return;
+    }
+    if (!PHONE_REGEX.test(phone)) {
+      alert("Please enter a valid 10-digit Indian mobile number.");
+      return;
+    }
+
+    let message =
+      `Hello Dynamic Sarkari Coaching, I have an enquiry.\n` +
+      `Name: ${name}\n` +
+      `Mobile: +91 ${phone}\n` +
+      `Target Exam: ${exam}\n` +
+      `Nearest Branch: ${branch}`;
+    if (note) message += `\nMessage: ${note}`;
+
+    alert("WhatsApp will now open with your enquiry. Tap Send, and our counselor will reply to you shortly.");
+    openWhatsApp(buildWhatsAppUrl(branch, message));
+    form.reset();
+  });
 }
 
 function openBookingModal(lead) {
@@ -565,7 +683,7 @@ function openBookingModal(lead) {
     ludhiana: "Old Passport Office, Ludhiana, Punjab",
     jalandhar: "Near Bus Stand Jalandhar, Punjab",
     jagraon: "Above Canadian Pizza Jagraon, Punjab",
-    online: "Live Online Dynamic Learning Portal"
+    online: "Live Online Batch"
   };
 
   const address = branchAddressMap[lead.branch] || "Your Selected Campus";
@@ -574,14 +692,17 @@ function openBookingModal(lead) {
   document.getElementById('modalStudentPhone').textContent = `+91 ${lead.phone}`;
   document.getElementById('modalTargetExam').textContent = lead.exam.toUpperCase();
   document.getElementById('modalBranchAddress').textContent = address;
-  document.getElementById('modalRefCode').textContent = `DSC-${Math.floor(100000 + Math.random() * 900000)}`;
+  document.getElementById('modalRefCode').textContent = lead.refCode;
+
+  const waLink = document.getElementById('modalWhatsAppLink');
+  if (waLink) waLink.href = lead.waUrl;
 
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
 /* -------------------------------------------------------------------------
-   9. GENERAL MODALS DISMISSAL
+   9. GENERAL MODALS DISMISSAL & DEMO TRIGGERS
 -------------------------------------------------------------------------- */
 function initModals() {
   const modals = document.querySelectorAll('.modal-backdrop');
@@ -602,16 +723,20 @@ function initModals() {
     });
   });
 
-  // Demo class button trigger across the page
+  // "Book Free Demo" buttons: scroll to the form on the home page,
+  // otherwise go to the home page form.
   const demoTriggers = document.querySelectorAll('[data-trigger-demo]');
   demoTriggers.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      closeMobileDrawer();
       const heroForm = document.getElementById('heroLeadForm');
       if (heroForm) {
         heroForm.scrollIntoView({ behavior: 'smooth', block: 'center' });
         const nameInput = heroForm.querySelector('[name="student_name"]');
-        if (nameInput) nameInput.focus();
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      } else {
+        window.location.href = 'index.html#heroForm';
       }
     });
   });
