@@ -85,7 +85,7 @@ function buildMobileDrawer() {
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
       <div class="drawer-header">
         <div>
-          <img src="assets/images/logodsc.png" alt="Dynamic Sarkari Coaching" style="height: 40px;">
+          <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching" style="height: 40px;">
           <div style="font-size: 0.7rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; margin-top: 2px;">
             Sapne se Selection tak
           </div>
