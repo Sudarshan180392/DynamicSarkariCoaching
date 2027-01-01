@@ -486,7 +486,7 @@ function initYouTubePlayer() {
   playlistContainer.innerHTML = YOUTUBE_PLAYLIST.map((v, i) => `
     <div class="playlist-video-item ${i === 0 ? 'active' : ''}" data-video-id="${v.videoId}">
       <div class="playlist-thumb">
-        <img src="${v.thumb}" alt="${v.title}">
+        <img src="${v.thumb}" alt="${v.title}" loading="lazy">
         <span class="playlist-thumb-duration">${v.duration}</span>
       </div>
       <div class="playlist-info">

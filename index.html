@@ -61,105 +61,7 @@
   <!-- ========================================================================
        MAIN NAVIGATION BAR
        ======================================================================== -->
-  <header class="site-header">
-    <div class="container">
-      <nav class="navbar">
-        <!-- Logo -->
-        <a href="index.html" class="brand-logo" aria-label="Dynamic Sarkari Coaching Homepage">
-          <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="header-logo-img">
-          <div class="brand-logo-text-group">
-            <span class="brand-name">DYNAMIC SARKARI COACHING</span>
-            <span class="brand-tagline">Sapne se Selection tak</span>
-          </div>
-        </a>
-
-        <!-- Desktop Navigation Menu -->
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link active">Home</a></li>
-          
-          <li class="nav-dropdown">
-            <a href="courses.html" class="nav-link dropdown-trigger">
-              Courses <i class="fa-solid fa-chevron-down fa-xs"></i>
-            </a>
-            <div class="dropdown-menu">
-              <a href="courses.html#punjab-pcs" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-landmark"></i></div>
-                <div class="dropdown-info">
-                  <strong>Punjab PCS & UPSC</strong>
-                  <span>Civil & Executive Services</span>
-                </div>
-              </a>
-              <a href="courses.html#ssc" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-award"></i></div>
-                <div class="dropdown-info">
-                  <strong>SSC CGL / CHSL / CPO</strong>
-                  <span>Central Govt Ministries</span>
-                </div>
-              </a>
-              <a href="courses.html#punjab-police" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div class="dropdown-info">
-                  <strong>Punjab Police & Patwari</strong>
-                  <span>PSSSB & State Exams</span>
-                </div>
-              </a>
-              <a href="courses.html#ssc" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-building-columns"></i></div>
-                <div class="dropdown-info">
-                  <strong>Banking & Insurance</strong>
-                  <span>IBPS, SBI PO & Clerk</span>
-                </div>
-              </a>
-            </div>
-          </li>
-
-          <li class="nav-dropdown">
-            <a href="branches.html" class="nav-link dropdown-trigger">
-              Centers <i class="fa-solid fa-chevron-down fa-xs"></i>
-            </a>
-            <div class="dropdown-menu">
-              <a href="branches.html#ludhiana" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="dropdown-info">
-                  <strong>Ludhiana Center</strong>
-                  <span>Old Passport Office, Ludhiana</span>
-                </div>
-              </a>
-              <a href="branches.html#jalandhar" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="dropdown-info">
-                  <strong>Jalandhar Center</strong>
-                  <span>Near Bus Stand Jalandhar</span>
-                </div>
-              </a>
-              <a href="branches.html#jagraon" class="dropdown-item">
-                <div class="dropdown-icon"><i class="fa-solid fa-location-dot"></i></div>
-                <div class="dropdown-info">
-                  <strong>Jagraon Center</strong>
-                  <span>Above Canadian Pizza Jagraon</span>
-                </div>
-              </a>
-            </div>
-          </li>
-
-          <li><a href="free-materials.html" class="nav-link">Free Hub</a></li>
-          <li><a href="videos.html" class="nav-link">Videos</a></li>
-          <li><a href="#toppers" class="nav-link">Approach</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <!-- Header Actions -->
-        <div class="nav-actions">
-          <button class="btn btn-primary btn-sm" data-trigger-demo>
-            <i class="fa-solid fa-calendar-check"></i> Book Free Demo
-          </button>
-          <button class="btn-mobile-toggle" aria-label="Open mobile navigation menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <!-- @include header.html active="home" -->
 
   <!-- ========================================================================
        HERO SECTION WITH DIRECT LEAD CAPTURE FORM
@@ -330,7 +232,7 @@
         <!-- Branch 1: Ludhiana -->
         <div class="branch-card">
           <div class="branch-card-header">
-            <img src="assets/images/branch-ludhiana.jpg" alt="Dynamic Sarkari Coaching Ludhiana Center" class="branch-card-img">
+            <img loading="lazy" src="assets/images/branch-ludhiana.jpg" alt="Dynamic Sarkari Coaching Ludhiana Center" class="branch-card-img">
             <span class="branch-badge">Flagship Campus</span>
             <div class="branch-city">Ludhiana Center</div>
           </div>
@@ -371,7 +273,7 @@
         <!-- Branch 2: Jalandhar -->
         <div class="branch-card">
           <div class="branch-card-header">
-            <img src="assets/images/branch-jalandhar.jpg" alt="Dynamic Sarkari Coaching Jalandhar Center" class="branch-card-img">
+            <img loading="lazy" src="assets/images/branch-jalandhar.jpg" alt="Dynamic Sarkari Coaching Jalandhar Center" class="branch-card-img">
             <span class="branch-badge">Doaba Hub</span>
             <div class="branch-city">Jalandhar Center</div>
           </div>
@@ -412,7 +314,7 @@
         <!-- Branch 3: Jagraon -->
         <div class="branch-card">
           <div class="branch-card-header">
-            <img src="assets/images/branch-jagraon.jpg" alt="Dynamic Sarkari Coaching Jagraon Center" class="branch-card-img">
+            <img loading="lazy" src="assets/images/branch-jagraon.jpg" alt="Dynamic Sarkari Coaching Jagraon Center" class="branch-card-img">
             <span class="branch-badge">Malwa Excellence</span>
             <div class="branch-city">Jagraon Center</div>
           </div>
@@ -594,7 +496,7 @@
         <!-- Course 1 -->
         <div class="course-card" data-category="civil">
           <div class="course-thumb-box">
-            <img src="assets/images/faculty-mentor.jpg" alt="Punjab PCS Foundation Batch">
+            <img loading="lazy" src="assets/images/faculty-mentor.jpg" alt="Punjab PCS Foundation Batch">
             <span class="course-category-tag">Punjab PCS</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Offline + Live</span>
           </div>
@@ -618,7 +520,7 @@
         <!-- Course 2 -->
         <div class="course-card" data-category="punjab">
           <div class="course-thumb-box">
-            <img src="assets/images/hero-coaching.jpg" alt="Punjab Police SI & Constable Batch">
+            <img loading="lazy" src="assets/images/hero-coaching.jpg" alt="Punjab Police SI & Constable Batch">
             <span class="course-category-tag">Punjab Police</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Offline & Online</span>
           </div>
@@ -642,7 +544,7 @@
         <!-- Course 3 -->
         <div class="course-card" data-category="punjab">
           <div class="course-thumb-box">
-            <img src="assets/images/library-study.jpg" alt="PSSSB Patwari Batch">
+            <img loading="lazy" src="assets/images/library-study.jpg" alt="PSSSB Patwari Batch">
             <span class="course-category-tag">PSSSB Special</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Classroom Batch</span>
           </div>
@@ -666,7 +568,7 @@
         <!-- Course 4 -->
         <div class="course-card" data-category="ssc">
           <div class="course-thumb-box">
-            <img src="assets/images/campus-reception.jpg" alt="SSC CGL CHSL Batch">
+            <img loading="lazy" src="assets/images/campus-reception.jpg" alt="SSC CGL CHSL Batch">
             <span class="course-category-tag">SSC Combined</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Offline + CBT Lab</span>
           </div>
@@ -690,7 +592,7 @@
         <!-- Course 5 -->
         <div class="course-card" data-category="civil">
           <div class="course-thumb-box">
-            <img src="assets/images/faculty-mentor.jpg" alt="UPSC Civil Services Foundation">
+            <img loading="lazy" src="assets/images/faculty-mentor.jpg" alt="UPSC Civil Services Foundation">
             <span class="course-category-tag">UPSC CSE</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Intensive</span>
           </div>
@@ -714,7 +616,7 @@
         <!-- Course 6 -->
         <div class="course-card" data-category="ssc">
           <div class="course-thumb-box">
-            <img src="assets/images/library-study.jpg" alt="Banking IBPS SBI PO Batch">
+            <img loading="lazy" src="assets/images/library-study.jpg" alt="Banking IBPS SBI PO Batch">
             <span class="course-category-tag">Banking</span>
             <span class="course-mode-badge"><i class="fa-solid fa-circle fa-2xs"></i> Speed Batch</span>
           </div>
@@ -1002,7 +904,7 @@
         <!-- Col 1: Brand Info -->
         <div class="footer-brand-col">
           <a href="index.html">
-            <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
+            <img loading="lazy" src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
           </a>
           <div style="font-size: 0.95rem; font-weight: 800; color: #FCD34D; margin-top: 4px; letter-spacing: 0.05em;">
             "Sapne se Selection tak"
@@ -1168,6 +1070,6 @@
   </div>
 
   <!-- Javascript Bundle -->
-  <script src="js/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 </html>

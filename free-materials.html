@@ -43,36 +43,7 @@
   </div>
 
   <!-- Header -->
-  <header class="site-header">
-    <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="brand-logo">
-          <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo">
-          <div class="brand-logo-text-group">
-            <span class="brand-name">DYNAMIC SARKARI COACHING</span>
-            <span class="brand-tagline">Sapne se Selection tak</span>
-          </div>
-        </a>
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="courses.html" class="nav-link">Courses</a></li>
-          <li><a href="branches.html" class="nav-link">Centers</a></li>
-          <li><a href="free-materials.html" class="nav-link active">Free Hub</a></li>
-          <li><a href="videos.html" class="nav-link">Videos</a></li>
-          <li><a href="index.html#toppers" class="nav-link">Approach</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button class="btn btn-primary btn-sm" data-trigger-demo>
-            <i class="fa-solid fa-calendar-check"></i> Book Free Demo
-          </button>
-          <button class="btn-mobile-toggle" aria-label="Open mobile menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <!-- @include header.html active="free" -->
 
   <!-- Banner -->
   <section class="section section-bg-dark" style="padding: 60px 0; background: var(--grad-primary);">
@@ -277,7 +248,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html">
-            <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
+            <img loading="lazy" src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
           </a>
           <div style="font-size: 0.95rem; font-weight: 800; color: #FCD34D; margin-top: 4px; letter-spacing: 0.05em;">
             "Sapne se Selection tak"
@@ -339,6 +310,6 @@
     <a href="tel:9115161161" class="floating-btn floating-phone" aria-label="Phone">📞</a>
   </div>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 </html>

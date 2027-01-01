@@ -43,36 +43,7 @@
   </div>
 
   <!-- Header -->
-  <header class="site-header">
-    <div class="container">
-      <nav class="navbar">
-        <a href="index.html" class="brand-logo">
-          <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo">
-          <div class="brand-logo-text-group">
-            <span class="brand-name">DYNAMIC SARKARI COACHING</span>
-            <span class="brand-tagline">Sapne se Selection tak</span>
-          </div>
-        </a>
-        <ul class="nav-menu">
-          <li><a href="index.html" class="nav-link">Home</a></li>
-          <li><a href="courses.html" class="nav-link">Courses</a></li>
-          <li><a href="branches.html" class="nav-link active">Centers</a></li>
-          <li><a href="free-materials.html" class="nav-link">Free Hub</a></li>
-          <li><a href="videos.html" class="nav-link">Videos</a></li>
-          <li><a href="index.html#toppers" class="nav-link">Approach</a></li>
-          <li><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-        <div class="nav-actions">
-          <a href="tel:9115161161" class="btn btn-primary btn-sm">
-            <i class="fa-solid fa-calendar-check"></i> Book Campus Visit
-          </a>
-          <button class="btn-mobile-toggle" aria-label="Open mobile menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </nav>
-    </div>
-  </header>
+  <!-- @include header.html active="branches" -->
 
   <!-- Banner -->
   <section class="section section-bg-dark" style="padding: 60px 0; background: var(--grad-primary);">
@@ -93,7 +64,7 @@
       <div id="ludhiana" style="background: #FFFFFF; border-radius: var(--radius-xl); border: 1px solid var(--color-border); overflow: hidden; margin-bottom: 50px; box-shadow: var(--shadow-lg);">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
           <div style="position: relative; min-height: 380px;">
-            <img src="assets/images/branch-ludhiana.jpg" alt="Dynamic Sarkari Coaching Ludhiana Center" style="width: 100%; height: 100%; object-fit: cover;">
+            <img loading="lazy" src="assets/images/branch-ludhiana.jpg" alt="Dynamic Sarkari Coaching Ludhiana Center" style="width: 100%; height: 100%; object-fit: cover;">
             <div style="position: absolute; top: 20px; left: 20px; background: var(--grad-accent); color: #FFFFFF; font-weight: 800; font-size: 0.8125rem; padding: 6px 14px; border-radius: var(--radius-full); text-transform: uppercase;">
               Flagship Head Campus
             </div>
@@ -141,7 +112,7 @@
       <div id="jalandhar" style="background: #FFFFFF; border-radius: var(--radius-xl); border: 1px solid var(--color-border); overflow: hidden; margin-bottom: 50px; box-shadow: var(--shadow-lg);">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
           <div style="position: relative; min-height: 380px;">
-            <img src="assets/images/branch-jalandhar.jpg" alt="Dynamic Sarkari Coaching Jalandhar Center" style="width: 100%; height: 100%; object-fit: cover;">
+            <img loading="lazy" src="assets/images/branch-jalandhar.jpg" alt="Dynamic Sarkari Coaching Jalandhar Center" style="width: 100%; height: 100%; object-fit: cover;">
             <div style="position: absolute; top: 20px; left: 20px; background: var(--grad-accent); color: #FFFFFF; font-weight: 800; font-size: 0.8125rem; padding: 6px 14px; border-radius: var(--radius-full); text-transform: uppercase;">
               Doaba Transit Center
             </div>
@@ -189,7 +160,7 @@
       <div id="jagraon" style="background: #FFFFFF; border-radius: var(--radius-xl); border: 1px solid var(--color-border); overflow: hidden; box-shadow: var(--shadow-lg);">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
           <div style="position: relative; min-height: 380px;">
-            <img src="assets/images/branch-jagraon.jpg" alt="Dynamic Sarkari Coaching Jagraon Center" style="width: 100%; height: 100%; object-fit: cover;">
+            <img loading="lazy" src="assets/images/branch-jagraon.jpg" alt="Dynamic Sarkari Coaching Jagraon Center" style="width: 100%; height: 100%; object-fit: cover;">
             <div style="position: absolute; top: 20px; left: 20px; background: var(--grad-accent); color: #FFFFFF; font-weight: 800; font-size: 0.8125rem; padding: 6px 14px; border-radius: var(--radius-full); text-transform: uppercase;">
               Malwa Excellence Campus
             </div>
@@ -242,7 +213,7 @@
       <div class="footer-grid">
         <div class="footer-brand-col">
           <a href="index.html">
-            <img src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
+            <img loading="lazy" src="assets/images/origlogo.jpeg" alt="Dynamic Sarkari Coaching Logo" class="footer-logo">
           </a>
           <div style="font-size: 0.95rem; font-weight: 800; color: #FCD34D; margin-top: 4px; letter-spacing: 0.05em;">
             "Sapne se Selection tak"
@@ -302,6 +273,6 @@
     <a href="tel:9115161161" class="floating-btn floating-phone" aria-label="Phone">📞</a>
   </div>
 
-  <script src="js/main.js"></script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 </html>
